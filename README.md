@@ -1,13 +1,16 @@
 # DIABLO IG INFO API — Vercel
 
-Python serverless Instagram public-profile lookup.
+Python serverless API for public Instagram profile information.
 
-## Endpoints
-- `/` — API status and usage
+## Endpoint
+- `/` — API status
 - `/iginfo?username=instagram` — public profile lookup
 
+## Lookup behavior
+The API tries Instagram's public web profile response first and then falls back to Instaloader. It does not request an Instagram password or session from API users and does not expose private-account content.
+
 ## Deploy
-Vercel deploys the Python function at `api/index.py`. The root `vercel.json` explicitly rewrites `/iginfo` and `/` to that function.
+Vercel automatically installs dependencies from `requirements.txt` and deploys `api/index.py`. The root `vercel.json` rewrites `/iginfo` to the function.
 
 ## Limitations
-No Instagram password or session is requested from API users. Instaloader access is not guaranteed: Instagram can throttle requests, require authentication, or change its site. Private profile details are not exposed. For production reliability, use Meta's approved API where eligible.
+Instagram may rate-limit or block requests from serverless/cloud IP addresses, change its response format, or require authentication. The fallback improves compatibility but cannot guarantee availability. For a production service, use Meta's approved Instagram API where eligible.
