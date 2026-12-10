@@ -1,9 +1,13 @@
-# IG INFO API — Vercel
+# DIABLO IG INFO API — Vercel
 
-Deploy this folder as a Vercel project. Vercel detects the Python function in `api/index.py`.
+Python serverless Instagram public-profile lookup.
 
-Test:
-- `/`
-- `/iginfo?username=instagram`
+## Endpoints
+- `/` — API status and usage
+- `/iginfo?username=instagram` — public profile lookup
 
-No Instagram login is requested from API users. The lookup uses Instaloader and Instagram may throttle, block, or require authentication, so results are not guaranteed. Private profile details are not exposed. For reliable production use, use Meta's approved API where eligible.
+## Deploy
+Vercel deploys the Python function at `api/index.py`. The root `vercel.json` explicitly rewrites `/iginfo` and `/` to that function.
+
+## Limitations
+No Instagram password or session is requested from API users. Instaloader access is not guaranteed: Instagram can throttle requests, require authentication, or change its site. Private profile details are not exposed. For production reliability, use Meta's approved API where eligible.
